@@ -1,0 +1,353 @@
+/* ==========================================================================
+   AVADI PROJECT CENTRE - 24/7 CHAT ASSISTANT STYLES (GREEN THEME)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* n8n Chat Green Color System */
+  --chat--color--primary: #10b981;
+  --chat--color--primary-shade-50: #059669;
+  --chat--color--primary--shade-100: #047857;
+  --chat--color--secondary: #10b981;
+  --chat--color-secondary-shade-50: #059669;
+  --chat--color-white: #ffffff;
+  --chat--color-dark: #0f172a;
+
+  /* Launcher Toggle Button (Green Color) */
+  --chat--toggle--size: 64px;
+  --chat--toggle--width: 64px;
+  --chat--toggle--height: 64px;
+  --chat--toggle--border-radius: 50%;
+  --chat--toggle--background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+  --chat--toggle--hover--background: linear-gradient(135deg, #059669 0%, #047857 50%, #064e3b 100%);
+  --chat--toggle--active--background: #047857;
+  --chat--toggle--color: #ffffff;
+
+  /* Chat Window Sizing & Positioning */
+  --chat--window--z-index: 100000;
+  --chat--window--width: 420px;
+  --chat--window--height: 650px;
+  --chat--window--bottom: 24px;
+  --chat--window--right: 24px;
+  --chat--window--border-radius: 20px;
+  --chat--window--border: 1px solid rgba(16, 185, 129, 0.25);
+
+  /* Chat Header */
+  --chat--header--background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+  --chat--header--color: #ffffff;
+  --chat--header--padding: 20px 20px;
+
+  /* Messages */
+  --chat--body--background: #f4fbf7;
+  --chat--message--bot--background: #ffffff;
+  --chat--message--bot--color: #1e293b;
+  --chat--message--user--background: #dcfce7;
+  --chat--message--user--color: #000000;
+  --chat--message--border-radius: 16px;
+
+  /* Input */
+  --chat--input--background: #ffffff;
+  --chat--input--container--background: #ffffff;
+  --chat--input--border: 0;
+  --chat--input--border-active: 0;
+  --chat--input--container--border: 0;
+  --chat--input--send--button--color: #059669;
+  --chat--input--send--button--background-hover: #047857;
+
+  /* Shadows */
+  --chat--box-shadow: 0 20px 50px -10px rgba(5, 150, 105, 0.35), 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   Chat Window Wrapper (Float above all elements including video & navbar)
+   -------------------------------------------------------------------------- */
+.chat-window-wrapper {
+  z-index: 100000 !important;
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Green Floating Launcher Button Styling
+   -------------------------------------------------------------------------- */
+.chat-window-wrapper .chat-window-toggle {
+  background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%) !important;
+  color: #ffffff !important;
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 50% !important;
+  border: 2.5px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.5), 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  animation: greenGlowPulse 2.8s infinite !important;
+}
+
+.chat-window-wrapper .chat-window-toggle:hover {
+  transform: scale(1.08) translateY(-3px) !important;
+  box-shadow: 0 14px 32px rgba(5, 150, 105, 0.65), 0 6px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+.chat-window-wrapper .chat-window-toggle svg {
+  width: 30px !important;
+  height: 30px !important;
+  fill: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* Green Pulsing Glow Animation */
+@keyframes greenGlowPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75), 0 8px 24px rgba(5, 150, 105, 0.5);
+  }
+
+  70% {
+    box-shadow: 0 0 0 16px rgba(16, 185, 129, 0), 0 8px 24px rgba(5, 150, 105, 0.5);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0), 0 8px 24px rgba(5, 150, 105, 0.5);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Floating "24/7 Assistant" Banner Pill next to Launcher
+   -------------------------------------------------------------------------- */
+#apc-chat-pill {
+  position: fixed;
+  bottom: 38px;
+  right: 100px;
+  background: #ffffff;
+  color: #064e3b;
+  padding: 8px 16px 8px 14px;
+  border-radius: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(5, 150, 105, 0.25);
+  border: 1.5px solid #10b981;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  z-index: 99999;
+  transition: all 0.3s ease;
+  user-select: none;
+  animation: apcSlideIn 0.6s ease-out;
+}
+
+#apc-chat-pill:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(5, 150, 105, 0.35);
+  background: #f0fdf4;
+}
+
+#apc-chat-pill .online-dot {
+  width: 9px;
+  height: 9px;
+  background: #10b981;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px #10b981;
+  animation: dotBlink 1.5s infinite ease-in-out;
+}
+
+@keyframes dotBlink {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes apcSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Chat Window Custom Beautification
+   -------------------------------------------------------------------------- */
+.chat-window {
+  border: 1px solid rgba(5, 150, 105, 0.25) !important;
+  box-shadow: 0 20px 50px -10px rgba(5, 150, 105, 0.35), 0 12px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Bot Message shadow and crisp border */
+.chat-message.chat-message-from-bot {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* User (Customer) Message - Black text on soft green bubble */
+.chat-message.chat-message-from-user,
+.chat-message-from-user,
+div[class*="chat-message-from-user"] {
+  background-color: #dcfce7 !important;
+  background: #dcfce7 !important;
+  color: #000000 !important;
+  border: 1.5px solid #10b981 !important;
+  border-bottom-right-radius: 4px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.15) !important;
+}
+
+.chat-message.chat-message-from-user *,
+.chat-message-from-user *,
+div[class*="chat-message-from-user"] *,
+.chat-message.chat-message-from-user p,
+.chat-message.chat-message-from-user span {
+  color: #000000 !important;
+}
+
+/* Customer Textbox Input typing color - solid black */
+.chat-input textarea,
+div[class*="chat-input"] textarea,
+[class*="chat"] textarea {
+  color: #000000 !important;
+  font-weight: 500 !important;
+}
+
+/* Input Area Focus & Hover - Completely remove blue/green border & box-shadow */
+.chat-input textarea,
+.chat-input textarea:focus,
+.chat-input textarea:focus-visible,
+.chat-input textarea:hover,
+.chat-input textarea:active,
+div[class*="chat-input"] textarea,
+div[class*="chat-input"] textarea:focus,
+div[class*="chat-input"] textarea:focus-visible,
+div[class*="chat-input"] textarea:hover,
+div[class*="chat-input"] textarea:active,
+[class*="chat"] textarea,
+[class*="chat"] textarea:focus,
+[class*="chat"] textarea:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.chat-input,
+div[class*="chat-input"],
+[class*="chat-input"] {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.chat-input:focus-within,
+div[class*="chat-input"]:focus-within {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Disable Send button when input is empty */
+.chat-input:has(textarea:placeholder-shown) button,
+div[class*="chat-input"]:has(textarea:placeholder-shown) button {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}
+
+/* Active Send Button Green Styling */
+.chat-input button,
+div[class*="chat-input"] button {
+  color: #059669 !important;
+  fill: #059669 !important;
+  transition: transform 0.2s ease, opacity 0.2s ease !important;
+}
+
+.chat-input button:hover,
+div[class*="chat-input"] button:hover {
+  transform: scale(1.1);
+  color: #047857 !important;
+  fill: #047857 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Suggested Quick-Reply Action Chips
+   -------------------------------------------------------------------------- */
+#quickOptionsBlock {
+  animation: apcFadeUp 0.3s ease-out;
+}
+
+@keyframes apcFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apc-quick-btn {
+  background: #ffffff;
+  color: #064e3b;
+  border: 1.5px solid #10b981;
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.apc-quick-btn:hover {
+  background: #ecfdf5;
+  border-color: #059669;
+  color: #047857;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(5, 150, 105, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Responsiveness
+   -------------------------------------------------------------------------- */
+@media (max-width: 520px) {
+  :root {
+    --chat--window--width: calc(100vw - 24px);
+    --chat--window--height: calc(100vh - 90px);
+    --chat--window--bottom: 16px;
+    --chat--window--right: 16px;
+    --chat--toggle--size: 58px;
+  }
+
+  .chat-window-wrapper {
+    bottom: 16px !important;
+    right: 16px !important;
+  }
+
+  #apc-chat-pill {
+    display: none !important;
+  }
+}

@@ -1,0 +1,15 @@
+# ==============================================================================
+# Files to ignore for GitHub upload
+# ==============================================================================
+
+# Exclude sample chatwidget folder and understanding notes
+Source_code_Chatwidget/
+Understant.txt
+
+# Operating System & Editor Files
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.log
